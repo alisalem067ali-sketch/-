@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الرسمي للمعهد التقني الصناعي</title>
+    <style>
+        /* --- تنسيق الشريط المتحرك الدوري الجديد --- */
+        .marquee-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2c3e50; /* لون احترافي */
+            color: #ffffff;
+            overflow: hidden;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.4);
+            direction: ltr; 
+        }
+
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: continuous-scroll 15s linear infinite;
+        }
+
+        .marquee-item {
+            font-size: 20px;
+            font-weight: 900; 
+            padding: 0 60px; 
+            white-space: nowrap;
+            direction: rtl; 
+        }
+
+        @keyframes continuous-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); } 
+        }
+
+        /* --- إعدادات الخلفية والصفحة --- */
+        body {
+            margin: 0;
+            padding: 80px 20px 20px 20px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 5px; font-size: 24px; }
+        .sub-title { color: green; font-weight: bold; margin-bottom: 20px; display: block; }
+
+        .form-group { text-align: right; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+        input[type="text"], input[type="number"], input[type="tel"], 
+        input[type="email"], input[type="password"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .btn-container { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-submit, input[type="reset"] {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-submit { background-color: #27ae60; color: white; }
+        input[type="reset"] { background-color: #e74c3c; color: white; }
+        .btn-submit:hover { background-color: #219150; }
+
+        .slider-wrapper {
+            margin-top: 30px;
+            position: relative;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 3px solid #fff;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slideAnimation 12s infinite ease-in-out;
+        }
+
+        .slider-track img {
+            width: 33.33%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes slideAnimation {
+            0%, 25% { transform: translateX(0); }
+            33%, 58% { transform: translateX(33.33%); }
+            66%, 91% { transform: translateX(66.66%); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+        </div>
+    </div>
+
+    <div class="register-card">
+        <h1>سجل دخول الموقع</h1>
+        <span class="sub-title">الموقع الرسمي للمعهد التقني الصناعي</span>
+        <hr>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label>الاسم</label>
+                <input type="text" id="userName" placeholder="ادخل اسمك الرباعي" required>
+            </div>
+
+            <div class="form-group" style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>السن</label>
+                    <input type="number" id="userAge" placeholder="عمرك">
+                </div>
+                <div style="flex: 2;">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="userPhone" placeholder="000-000-000">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>الإيميل</label>
+                <input type="email" id="userEmail" placeholder="example@mail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="userPass" placeholder="********">
+            </div>
+
+            <div class="form-group">
+                <label>تأكيد كلمة المرور</label>
+                <input type="password" placeholder="********">
+            </div>
+
+            <div class="form-group" style="text-align: center; background: #f9f9f9; padding: 10px; border-radius: 8px;">
+                <label style="display: inline-block; margin-left: 10px;">ذكر</label>
+                <input type="radio" name="gender" value="ذكر" checked>
+                &nbsp;&nbsp;&nbsp;
+                <label style="display: inline-block; margin-left: 10px;">أنثى</label>
+                <input type="radio" name="gender" value="أنثى">
+            </div>
+
+            <div class="form-group">
+                <label>اختر السنة الدراسية</label>
+                <select id="userYear">
+                    <option>السنة الأولى</option>
+                    <option>السنة الثانية</option>
+                    <option>السنة الثالثة</option>
+                </select>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn-submit" onclick="saveData()">تسجيل</button>
+                <input type="reset" value="جديد">
+            </div>
+        </form>
+
+        <div class="slider-wrapper">
+            <div class="slider-track">
+                <img src="305301241_524179272846407_5450801561362079321_n.png" alt="صورة 1">
+                <img src="550516364_1239014041362923_5592945836797995043_n.jpg" alt="صورة 2">
+                <img src="550516364_1239014041362923_5592945836797995043_n.jpg" alt="صورة 3">
+            </div>
+        </div>
+        <a href="file:///C:/Users/%D9%84/Desktop/c/Admin.html">Admin</a>
+
+    </div>
+
+    <script>
+        function saveData() {
+            // 1. جلب القيم من الحقول
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            const phone = document.getElementById('userPhone').value;
+            const email = document.getElementById('userEmail').value;
+            const year = document.getElementById('userYear').value;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            // التحقق من المدخلات الأساسية
+            if(name === "" || email === "") {
+                alert("يرجى ملء الاسم والإيميل على الأقل");
+                return;
+            }
+
+            // 2. تجهيز كائن البيانات
+            const newUser = {
+                name: name,
+                age: age,
+                phone: phone,
+                email: email,
+                year: year,
+                gender: gender,
+                date: new Date().toLocaleString('ar-YE')
+            };
+
+            // 3. تخزين البيانات في localStorage
+            let usersList = JSON.parse(localStorage.getItem('adminUsers')) || [];
+            usersList.push(newUser);
+            localStorage.setItem('adminUsers', JSON.stringify(usersList));
+
+            // 4. الانتقال لصفحة الإدارة
+            alert("تم إرسال البيانات بنجاح!");
+            window.location.href = "admin.html";
+        }
+    </script>
+    
+
+</body>
+</html>
+
+الصفحه الرئيسي
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الرسمي للمعهد التقني الصناعي</title>
+    <style>
+        /* --- تنسيق الشريط المتحرك الدوري الجديد --- */
+        .marquee-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2c3e50; /* لون احترافي */
+            color: #ffffff;
+            overflow: hidden;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.4);
+            direction: ltr; 
+        }
+
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: continuous-scroll 15s linear infinite;
+        }
+
+        .marquee-item {
+            font-size: 20px;
+            font-weight: 900; 
+            padding: 0 60px; 
+            white-space: nowrap;
+            direction: rtl; 
+        }
+
+        @keyframes continuous-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); } 
+        }
+
+        /* --- إعدادات الخلفية والصفحة --- */
+        body {
+            margin: 0;
+            padding: 80px 20px 20px 20px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 5px; font-size: 24px; }
+        .sub-title { color: green; font-weight: bold; margin-bottom: 20px; display: block; }
+
+        .form-group { text-align: right; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+        input[type="text"], input[type="number"], input[type="tel"], 
+        input[type="email"], input[type="password"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .btn-container { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-submit, input[type="reset"] {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-submit { background-color: #27ae60; color: white; }
+        input[type="reset"] { background-color: #e74c3c; color: white; }
+        .btn-submit:hover { background-color: #219150; }
+
+        .slider-wrapper {
+            margin-top: 30px;
+            position: relative;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 3px solid #fff;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slideAnimation 12s infinite ease-in-out;
+        }
+
+        .slider-track img {
+            width: 33.33%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes slideAnimation {
+            0%, 25% { transform: translateX(0); }
+            33%, 58% { transform: translateX(33.33%); }
+            66%, 91% { transform: translateX(66.66%); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+            <div class="marquee-item">تصميم م/عزالدين التميمي</div>
+        </div>
+    </div>
+
+    <div class="register-card">
+        <h1>سجل دخول الموقع</h1>
+        <span class="sub-title">الموقع الرسمي للمعهد التقني الصناعي</span>
+        <hr>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label>الاسم</label>
+                <input type="text" id="userName" placeholder="ادخل اسمك الرباعي" required>
+            </div>
+
+            <div class="form-group" style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>السن</label>
+                    <input type="number" id="userAge" placeholder="عمرك">
+                </div>
+                <div style="flex: 2;">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="userPhone" placeholder="000-000-000">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>الإيميل</label>
+                <input type="email" id="userEmail" placeholder="example@mail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="userPass" placeholder="********">
+            </div>
+
+            <div class="form-group">
+                <label>تأكيد كلمة المرور</label>
+                <input type="password" placeholder="********">
+            </div>
+
+            <div class="form-group" style="text-align: center; background: #f9f9f9; padding: 10px; border-radius: 8px;">
+                <label style="display: inline-block; margin-left: 10px;">ذكر</label>
+                <input type="radio" name="gender" value="ذكر" checked>
+                &nbsp;&nbsp;&nbsp;
+                <label style="display: inline-block; margin-left: 10px;">أنثى</label>
+                <input type="radio" name="gender" value="أنثى">
+            </div>
+
+            <div class="form-group">
+                <label>اختر السنة الدراسية</label>
+                <select id="userYear">
+                    <option>السنة الأولى</option>
+                    <option>السنة الثانية</option>
+                    <option>السنة الثالثة</option>
+                </select>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn-submit" onclick="saveData()">تسجيل</button>
+                <input type="reset" value="جديد">
+            </div>
+        </form>
+
+        <div class="slider-wrapper">
+            <div class="slider-track">
+                <img src="305301241_524179272846407_5450801561362079321_n.png" alt="صورة 1">
+                <img src="550516364_1239014041362923_5592945836797995043_n.jpg" alt="صورة 2">
+                <img src="550516364_1239014041362923_5592945836797995043_n.jpg" alt="صورة 3">
+            </div>
+        </div>
+        <a href="file:///C:/Users/%D9%84/Desktop/c/Admin.html">Admin</a>
+
+    </div>
+
+    <script>
+        function saveData() {
+            // 1. جلب القيم من الحقول
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            const phone = document.getElementById('userPhone').value;
+            const email = document.getElementById('userEmail').value;
+            const year = document.getElementById('userYear').value;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            // التحقق من المدخلات الأساسية
+            if(name === "" || email === "") {
+                alert("يرجى ملء الاسم والإيميل على الأقل");
+                return;
+            }
+
+            // 2. تجهيز كائن البيانات
+            const newUser = {
+                name: name,
+                age: age,
+                phone: phone,
+                email: email,
+                year: year,
+                gender: gender,
+                date: new Date().toLocaleString('ar-YE')
+            };
+
+            // 3. تخزين البيانات في localStorage
+            let usersList = JSON.parse(localStorage.getItem('adminUsers')) || [];
+            usersList.push(newUser);
+            localStorage.setItem('adminUsers', JSON.stringify(usersList));
+
+            // 4. الانتقال لصفحة الإدارة
+            alert("تم إرسال البيانات بنجاح!");
+            window.location.href = "admin.html";
+        }
+    </script>
+
+</body>
+</html>
+
